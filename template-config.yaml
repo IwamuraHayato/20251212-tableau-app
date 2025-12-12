@@ -1,0 +1,76 @@
+# Template Configuration for Next.js + FastAPI Projects
+# This file defines variables that will be replaced during template instantiation
+
+project:
+  name: "2025121tableau-app"
+  description: "タブローダッシュボードとモダンアプリとの組み合わせ"
+  repository_url: "https://github.com/IwamuraHayato/2025121tableau-app"
+
+tech_stack:
+  frontend:
+    framework: "Next.js"
+    version: "15+"
+    language: "TypeScript"
+    styling: "Tailwind CSS"
+    state_management: "React Context / Zustand"
+    package_manager: "npm"
+
+  backend:
+    framework: "FastAPI"
+    version: "0.104+"
+    language: "Python"
+    python_version: "3.12+"
+    orm: "SQLAlchemy"
+    migration: "Alembic"
+
+  database:
+    # Options: PostgreSQL / MySQL
+    primary: "MySQL"  # PostgreSQL or MySQL
+    version: "8.0+"  # PostgreSQL 14+ or MySQL 8.0+
+    # Database-specific settings
+    port: "3306"  # PostgreSQL: 5432, MySQL: 3306
+    client_tools: "mysql, MySQL Workbench, DBeaver"  # PostgreSQL: "psql, pgAdmin, DBeaver" / MySQL: "mysql, MySQL Workbench, DBeaver"
+    url_example: "mysql+aiomysql://user:password@localhost:3306/dbname"  # PostgreSQL: "postgresql+asyncpg://user:password@localhost:5432/dbname" / MySQL: "mysql+aiomysql://user:password@localhost:3306/dbname"
+
+  infrastructure:
+    platform: "Azure"  # AWS / GCP / Azure
+    containerization: "Docker"
+
+features:
+  # プロジェクトの主要機能をここに記載してください
+  # 例: ユーザー認証、データ分析、レポート生成、API連携など
+  # 以下のプレースホルダーを実際の機能に置き換えてください
+  - "主要機能1を記載"
+  - "主要機能2を記載"
+  - "主要機能3を記載"
+
+team:
+  organization: "Tech0"
+  project_manager: "岩村隼人"
+  tech_lead: "岩村隼人"
+
+development:
+  branch_strategy: "git-flow"  # git-flow / trunk-based
+  main_branch: "main"
+  develop_branch: "develop"
+  test_coverage_target: 80
+
+code_quality:
+  frontend:
+    linter: "ESLint"
+    formatter: "Prettier"
+
+  backend:
+    linter: "Ruff"
+    formatter: "Ruff"
+    type_checker: "MyPy"
+
+ci_cd:
+  platform: "GitHub Actions"
+  auto_review: true
+  auto_deploy: false
+
+# Domain-specific settings (optional)
+domain_specific:
+  compliance: []  # e.g., ["GDPR", "HIPAA", "PCI-DSS"]
+  security_requirements: []
