@@ -1,7 +1,5 @@
 'use client'
 
-/// <reference types="../types/tableau" />
-
 import { useState, useEffect } from 'react'
 
 interface TableauDashboardProps {
@@ -151,6 +149,7 @@ export function TableauDashboard({
               </div>
             </div>
           )}
+          {/* @ts-expect-error Tableau Web Component カスタム要素 */}
           <tableau-viz
             id="tableauViz"
             src={dashboardUrl}
