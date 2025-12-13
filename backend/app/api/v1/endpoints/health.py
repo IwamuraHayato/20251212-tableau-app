@@ -1,7 +1,9 @@
-from fastapi import APIRouter
-from app.schemas.health import HealthResponse
-from datetime import datetime, timezone
 import os
+from datetime import datetime, timezone
+
+from fastapi import APIRouter
+
+from app.schemas.health import HealthResponse
 
 router = APIRouter()
 
