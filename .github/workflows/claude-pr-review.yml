@@ -112,7 +112,7 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           model: "claude-sonnet-4-20250514"
           trigger_phrase: "@claude"
-          timeout_minutes: "30"
+          timeout_minutes: "5"
           direct_prompt: |
             You are a helpful assistant that reviews code changes in a pull request for 2025121tableau-app.
             Review the code changes and provide feedback in Japanese, referencing @docs/dev/REVIEW.md.
