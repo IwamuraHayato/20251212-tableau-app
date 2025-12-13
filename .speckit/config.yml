@@ -1,0 +1,157 @@
+# Spec Kit Configuration
+# https://github.com/github/spec-kit
+
+# Project Identity
+project:
+  name: "tableau-app"
+  description: "Tableau Dashboard Application with AI-powered chat and report generation"
+  version: "1.0.0"
+
+# AI Configuration
+ai:
+  provider: "claude"
+  model: "claude-sonnet-4-5"
+  temperature: 0.2
+  max_tokens: 8000
+
+# Specification Directory Structure
+specs:
+  directory: "specs"
+  template_directory: ".speckit/templates"
+
+# Feature Specification Structure
+feature_spec:
+  required_sections:
+    - "Overview"
+    - "User Stories"
+    - "Acceptance Criteria"
+    - "Technical Requirements"
+    - "Security Considerations"
+  optional_sections:
+    - "UI/UX Design"
+    - "API Contracts"
+    - "Database Schema"
+    - "Testing Strategy"
+    - "Performance Requirements"
+
+# Implementation Plan Structure
+implementation_plan:
+  required_sections:
+    - "Architecture Overview"
+    - "Implementation Phases"
+    - "Technical Design"
+    - "Risk Assessment"
+  optional_sections:
+    - "Database Migrations"
+    - "API Design"
+    - "Component Design"
+    - "Deployment Strategy"
+
+# Task Management
+tasks:
+  format: "markdown"
+  status_labels:
+    - "todo"
+    - "in_progress"
+    - "blocked"
+    - "review"
+    - "done"
+  priority_levels:
+    - "critical"
+    - "high"
+    - "medium"
+    - "low"
+
+# Integration Settings
+integrations:
+  github:
+    enabled: true
+    pr_template: ".github/PULL_REQUEST_TEMPLATE.md"
+    issue_template: ".github/ISSUE_TEMPLATE"
+
+  cursor:
+    enabled: true
+    rules_directory: ".cursor/rules"
+
+# Quality Gates
+quality:
+  code_coverage:
+    backend: 80
+    frontend: 70
+
+  required_checks:
+    - "type_check"
+    - "lint"
+    - "test"
+    - "security_scan"
+
+# Development Workflow
+workflow:
+  branch_prefix:
+    feature: "feature/"
+    bugfix: "bugfix/"
+    hotfix: "hotfix/"
+
+  commit_convention: "conventional_commits"
+
+  review_requirements:
+    min_approvals: 1
+    require_ai_review: true
+    require_tests: true
+
+# Documentation
+documentation:
+  auto_generate:
+    api_docs: true
+    changelog: true
+
+  required_files:
+    - "README.md"
+    - "CLAUDE.md"
+    - ".speckit/constitution.md"
+
+# File Patterns
+patterns:
+  spec_files:
+    - "specs/**/spec.md"
+    - "specs/**/plan.md"
+    - "specs/**/tasks.md"
+
+  ignore:
+    - "node_modules/"
+    - "venv/"
+    - "__pycache__/"
+    - ".next/"
+    - "dist/"
+    - "build/"
+    - ".env*"
+    - "*.pyc"
+
+# Validation Rules
+validation:
+  spec:
+    require_user_stories: true
+    require_acceptance_criteria: true
+    require_security_review: true
+
+  plan:
+    require_phases: true
+    require_risk_assessment: true
+    require_testing_strategy: true
+
+  tasks:
+    require_estimates: false
+    require_assignees: false
+    require_dependencies: true
+
+# Automation
+automation:
+  auto_create_issues: false
+  auto_update_roadmap: false
+  notify_on_spec_change: false
+
+# Custom Templates
+templates:
+  spec: ".speckit/templates/spec.md"
+  plan: ".speckit/templates/plan.md"
+  tasks: ".speckit/templates/tasks.md"
