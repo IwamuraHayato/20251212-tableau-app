@@ -7,8 +7,6 @@ on:
 jobs:
   frontend-checks:
     runs-on: ubuntu-latest
-    # frontendディレクトリが存在する場合のみ実行
-    if: ${{ hashFiles('frontend/package.json') != '' }}
 
     defaults:
       run:
@@ -44,8 +42,6 @@ jobs:
 
   backend-checks:
     runs-on: ubuntu-latest
-    # backendディレクトリが存在する場合のみ実行
-    if: ${{ hashFiles('backend/requirements.txt') != '' }}
 
     defaults:
       run:
