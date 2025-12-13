@@ -55,24 +55,34 @@ react-dom: ^19.0.0
 ### ディレクトリ構成
 
 frontend/
-├── app/
-│ ├── layout.tsx （Tableau API スクリプト読み込み）
-│ └── page.tsx （ダッシュボード表示ページ）
-├── components/
-│ └── tableau-dashboard.tsx （Tableau ダッシュボードコンポーネント）
-├── types/
-│ └── tableau.d.ts （TypeScript 型定義）
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx （Tableau API スクリプト読み込み）
+│   │   └── page.tsx （ダッシュボード表示ページ）
+│   ├── components/
+│   │   ├── tableau-dashboard.tsx （Tableau ダッシュボードコンポーネント）
+│   │   └── health-check-button.tsx （APIヘルスチェック）
+│   ├── lib/
+│   │   └── api-client.ts （バックエンドAPIクライアント）
+│   └── types/
+│       └── api.ts （TypeScript 型定義）
+├── next.config.ts （Next.js 設定）
+├── tsconfig.json （TypeScript 設定 - baseUrl: ".", paths: "@/*": ["./src/*"]）
 └── .env.local （環境変数）
 
 ### ファイルの役割
 
-layout.tsx: Tableau Embedding API v3 スクリプトをグローバルに読み込む
+src/app/layout.tsx: Tableau Embedding API v3 スクリプトをグローバルに読み込む
 
-tableau-dashboard.tsx: ダッシュボード表示コンポーネント（SSR 対応、エラーハンドリング）
+src/components/tableau-dashboard.tsx: ダッシュボード表示コンポーネント（SSR 対応、エラーハンドリング）
 
-tableau.d.ts: カスタム要素の TypeScript 型定義
+src/lib/api-client.ts: バックエンドAPIとの通信を担当するクライアント
+
+src/types/api.ts: API関連の TypeScript 型定義
 
 .env.local: ダッシュボード URL などの環境変数
+
+**重要**: `tsconfig.json`で`baseUrl: "."`と`paths: { "@/*": ["./src/*"] }`を設定することで、`@/`プレフィックスで`src/`内のファイルをインポートできます
 
 ## セットアップ手順
 
@@ -108,14 +118,12 @@ type="module": ES Module として読み込む
 
 ### 3. TypeScript 型定義の作成
 
-types/tableau.d.ts を作成
-
-役割: カスタム要素を React/TypeScript で使えるようにする
-属性はケバブケース（例: hide-tabs）で定義
+**注意**: Tableau Web Componentの型定義は、コンポーネント内で直接`@ts-expect-error`を使用するか、
+グローバル型定義ファイルで定義します（現在のプロジェクトではコンポーネント内で`@ts-expect-error`を使用）
 
 ### 4. TableauDashboard コンポーネントの実装
 
-components/tableau-dashboard.tsx を作成
+src/components/tableau-dashboard.tsx を作成
 
 主要な実装ポイント:
 'use client'ディレクティブ（Client Component 化）
