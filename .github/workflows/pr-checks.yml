@@ -15,6 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Debug - Check directory structure
+        working-directory: .
+        run: |
+          echo "=== Frontend directory structure ==="
+          ls -la frontend/
+          echo "=== Source directory structure ==="
+          ls -la frontend/src/ || echo "src directory not found"
+          echo "=== Lib directory ==="
+          ls -la frontend/src/lib/ || echo "lib directory not found"
+          echo "=== tsconfig.json ==="
+          cat frontend/tsconfig.json
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
